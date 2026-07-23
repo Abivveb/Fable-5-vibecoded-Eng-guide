@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Английский: от нуля до Pro</title>
+<style>
+:root{
+  --ink:#2C2C2B; --mut:#7D7A75; --bg:#FFFFFF; --soft:#F9F8F7; --soft2:#F0EFED; --line:#E6E5E3;
+  --blue:#2783DE; --blue-s:#E5F2FC; --green:#46A171; --green-s:#E8F1EC;
+  --orange:#D5803B; --orange-s:#FBEBDE; --red:#E56458; --red-s:#FCE9E7;
+  --violet:#BF8EDA; --violet-s:#F4EBFA;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.5}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+/* ---------- HERO ---------- */
+.hero{background:linear-gradient(180deg,#EAF4FD 0%,#FFFFFF 100%);border-bottom:1px solid var(--line)}
+.hero .wrap{display:flex;align-items:center;gap:40px;padding-top:40px;padding-bottom:40px}
+.hero-txt{flex:1.2}
+.kicker{display:inline-block;background:var(--blue-s);color:var(--blue);font-weight:600;font-size:13px;padding:4px 12px;border-radius:999px;margin-bottom:14px}
+.hero h1{font-size:40px;line-height:1.15;letter-spacing:-.5px;margin-bottom:12px}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero p{color:var(--mut);font-size:17px;max-width:46ch}
+.hero-img{flex:1;min-width:0}
+.hero-img img{width:100%;height:auto;border-radius:12px;display:block;border:1px solid var(--line)}
+.hero-stats{display:flex;gap:24px;margin-top:22px;flex-wrap:wrap}
+.hstat b{display:block;font-size:22px;color:var(--blue)}
+.hstat span{font-size:13px;color:var(--mut)}
+
+/* ---------- NAV ---------- */
+nav{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:50}
+.nav-in{display:flex;gap:8px;overflow-x:auto;padding:10px 24px;max-width:1040px;margin:0 auto;scrollbar-width:none}
+.nav-in::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;font-size:14px;color:var(--mut);text-decoration:none;padding:7px 14px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+nav a:hover{background:var(--soft)}
+nav a.on{background:var(--blue-s);color:var(--blue);font-weight:600}
+
+/* ---------- SECTIONS ---------- */
+section{padding:48px 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:none}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+h2{font-size:26px;letter-spacing:-.3px}
+h3{font-size:18px;margin:28px 0 12px}
+.lvl{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;flex:0 0 auto}
+.lvl.a0{background:var(--green-s);color:var(--green)}
+.lvl.a1{background:var(--blue-s);color:var(--blue)}
+.lvl.a2{background:var(--blue-s);color:var(--blue)}
+.lvl.b1{background:var(--orange-s);color:var(--orange)}
+.lvl.b2{background:var(--orange-s);color:var(--orange)}
+.lvl.c1{background:var(--violet-s);color:#8A5FA8}
+.lead{color:var(--mut);font-size:16px;max-width:70ch;margin-bottom:20px}
+
+/* ---------- ROADMAP ---------- */
+.road{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:24px}
+.rstep{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px 14px;position:relative}
+.rstep .badge{font-weight:800;font-size:15px;margin-bottom:6px;display:inline-block}
+.rstep h4{font-size:14px;margin-bottom:4px}
+.rstep p{font-size:12.5px;color:var(--mut);line-height:1.4}
+.rstep .bar{height:5px;border-radius:99px;background:var(--soft2);margin-top:12px;overflow:hidden}
+.rstep .bar i{display:block;height:100%;border-radius:99px}
+.r1 .badge{color:var(--green)} .r1 .bar i{background:var(--green);width:16%}
+.r2 .badge{color:var(--blue)} .r2 .bar i{background:var(--blue);width:32%}
+.r3 .badge{color:var(--blue)} .r3 .bar i{background:var(--blue);width:48%}
+.r4 .badge{color:var(--orange)} .r4 .bar i{background:var(--orange);width:65%}
+.r5 .badge{color:var(--orange)} .r5 .bar i{background:var(--orange);width:82%}
+.r6 .badge{color:#8A5FA8} .r6 .bar i{background:var(--violet);width:100%}
+
+/* ---------- CARDS / GRIDS ---------- */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card.soft{background:var(--soft)}
+.card h4{font-size:15px;margin-bottom:8px}
+.card p{font-size:14px;color:var(--mut)}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;margin-bottom:8px}
+.tag.b{background:var(--blue-s);color:var(--blue)}
+.tag.g{background:var(--green-s);color:var(--green)}
+.tag.o{background:var(--orange-s);color:var(--orange)}
+.tag.r{background:var(--red-s);color:var(--red)}
+.tag.v{background:var(--violet-s);color:#8A5FA8}
+
+/* ---------- EXAMPLES ---------- */
+.ex{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0;font-size:15px}
+.ex .en{display:block}
+.ex .en b{color:var(--blue)}
+.ex .ru{display:block;color:var(--mut);font-size:13.5px;margin-top:2px}
+.ex.plus{border-left:3px solid var(--green)}
+.ex.minus{border-left:3px solid var(--red)}
+.ex.q{border-left:3px solid var(--orange)}
+
+/* ---------- FORMULA CHIPS ---------- */
+.formula{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0;font-weight:600;font-size:14px}
+.chip{padding:8px 14px;border-radius:8px;border:1px solid var(--line)}
+.chip.s{background:var(--blue-s);color:var(--blue);border-color:transparent}
+.chip.v{background:var(--green-s);color:var(--green);border-color:transparent}
+.chip.o{background:var(--orange-s);color:var(--orange);border-color:transparent}
+.chip.x{background:var(--red-s);color:var(--red);border-color:transparent}
+.plusmark{color:var(--mut);font-weight:400}
+
+/* ---------- TIMELINE ---------- */
+.tl{position:relative;height:74px;margin:18px 0 6px}
+.tl-line{position:absolute;top:34px;left:0;right:0;height:2px;background:var(--line)}
+.tl-now{position:absolute;top:20px;left:50%;width:2px;height:30px;background:var(--mut)}
+.tl-lab{position:absolute;top:56px;font-size:12px;color:var(--mut);transform:translateX(-50%)}
+.tl-dot{position:absolute;top:28px;width:14px;height:14px;border-radius:50%;background:var(--blue);border:3px solid var(--blue-s);transform:translateX(-50%)}
+.tl-zone{position:absolute;top:30px;height:10px;border-radius:99px;background:var(--blue);opacity:.75}
+.tl-arrow{position:absolute;top:26px;font-size:15px;color:var(--blue);font-weight:700;transform:translateX(-50%)}
+.tl-cap{font-size:13px;color:var(--mut);margin-bottom:8px}
+
+/* ---------- TABLES ---------- */
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:14px 0}
+th{text-align:left;background:var(--soft);color:var(--mut);font-weight:600;font-size:13px}
+th,td{padding:10px 12px;border:1px solid var(--line)}
+td b{color:var(--blue)}
+td .ru-s{color:var(--mut);font-size:13px}
+.tbl-scroll{overflow-x:auto}
+
+/* ---------- CALLOUT ---------- */
+.tip{display:flex;gap:12px;background:var(--blue-s);border-radius:10px;padding:14px 16px;margin:18px 0;font-size:14.5px}
+.tip.warn{background:var(--orange-s)}
+.tip.good{background:var(--green-s)}
+.tip .ic{flex:0 0 auto;font-size:16px}
+
+/* ---------- SVO blocks ---------- */
+.svo{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.svo div{border-radius:10px;padding:14px 18px;text-align:center;min-width:120px}
+.svo b{display:block;font-size:16px}
+.svo span{font-size:12px;opacity:.85}
+.svo .s1{background:var(--blue-s);color:var(--blue)}
+.svo .s2{background:var(--green-s);color:var(--green)}
+.svo .s3{background:var(--orange-s);color:var(--orange)}
+.svo .s4{background:var(--violet-s);color:#8A5FA8}
+
+/* ---------- 12 TENSES ---------- */
+.tense-card{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg)}
+.tense-card h4{font-size:14.5px;margin-bottom:2px}
+.tense-card .f{font-size:13px;font-weight:700;color:var(--blue);background:var(--blue-s);display:inline-block;padding:3px 9px;border-radius:6px;margin:8px 0}
+.tense-card .use{font-size:13px;color:var(--mut);margin-bottom:8px}
+.tense-row-lab{font-size:13px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.4px;margin:26px 0 10px}
+
+/* ---------- CONDITIONALS ---------- */
+.prob{height:8px;background:var(--soft2);border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.prob i{display:block;height:100%;border-radius:99px}
+.prob-lab{font-size:12px;color:var(--mut)}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--soft);padding:36px 0;text-align:center;color:var(--mut);font-size:13.5px}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:860px){
+  .road{grid-template-columns:repeat(3,1fr)}
+  .grid3,.grid4{grid-template-columns:1fr 1fr}
+  .hero .wrap{flex-direction:column-reverse;gap:24px}
+  .hero h1{font-size:30px}
+}
+@media(max-width:520px){
+  .wrap{padding:0 16px}
+  .road{grid-template-columns:1fr 1fr}
+  .grid2,.grid3,.grid4{grid-template-columns:1fr}
+  .hero h1{font-size:26px}
+  section{padding:36px 0}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-txt">
+      <span class="kicker">Гайд · Грамматика в одном месте</span>
+      <h1>Английский язык:<br>от нуля до <em>Pro</em></h1>
+      <p>Вся грамматика — простыми словами, с картинками, схемами и примерами. Идём шаг за шагом: от «I am» до продвинутых конструкций.</p>
+      <div class="hero-stats">
+        <div class="hstat"><b>17</b><span>тем грамматики</span></div>
+        <div class="hstat"><b>12</b><span>времён на одной схеме</span></div>
+        <div class="hstat"><b>A0 → C1</b><span>уровни по порядку</span></div>
+      </div>
+    </div>
+    <div class="hero-img"><img src="data:image/jpeg;base64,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" alt="Лестница обучения к открытой книге"></div>
+  </div>
+</header>
+
+<!-- ================= NAV ================= -->
+<nav><div class="nav-in">
+  <a href="#road" class="on">Роадмап</a>
+  <a href="#basics">Основы</a>
+  <a href="#tobe">to be</a>
+  <a href="#articles">Артикли</a>
+  <a href="#tenses">Времена</a>
+  <a href="#all12">12 времён</a>
+  <a href="#modals">Модальные</a>
+  <a href="#compare">Сравнение</a>
+  <a href="#prep">Предлоги</a>
+  <a href="#cond">Условные</a>
+  <a href="#passive">Пассив</a>
+  <a href="#pro">Pro-уровень</a>
+  <a href="#plan">План</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- ================= ROADMAP ================= -->
+<section id="road">
+  <div class="sec-head"><h2>🗺️ Дорожная карта: куда мы идём</h2></div>
+  <p class="lead">Английский учат по уровням. Каждый уровень — это набор тем. Этот гайд построен так же: читайте сверху вниз, и вы пройдёте путь от нуля до продвинутого уровня.</p>
+  <div class="road">
+    <div class="rstep r1"><span class="badge">A0</span><h4>Старт</h4><p>Алфавит, порядок слов, местоимения</p><div class="bar"><i></i></div></div>
+    <div class="rstep r2"><span class="badge">A1</span><h4>Выживание</h4><p>to be, артикли, Present Simple</p><div class="bar"><i></i></div></div>
+    <div class="rstep r3"><span class="badge">A2</span><h4>Быт</h4><p>Прошедшее, будущее, предлоги, сравнения</p><div class="bar"><i></i></div></div>
+    <div class="rstep r4"><span class="badge">B1</span><h4>Уверенность</h4><p>Perfect, модальные, условные 1–2</p><div class="bar"><i></i></div></div>
+    <div class="rstep r5"><span class="badge">B2</span><h4>Свобода</h4><p>Пассив, косвенная речь, все 12 времён</p><div class="bar"><i></i></div></div>
+    <div class="rstep r6"><span class="badge">C1</span><h4>Pro</h4><p>Инверсия, wish, смешанные условные</p><div class="bar"><i></i></div></div>
+  </div>
+</section>
+
+<!-- ================= BASICS ================= -->
+<section id="basics">
+  <div class="sec-head"><span class="lvl a0">A0</span><h2>Основа основ: как устроено английское предложение</h2></div>
+  <p class="lead">В русском можно сказать «Я люблю пиццу», «Пиццу я люблю», «Люблю я пиццу». В английском так нельзя. Порядок слов — жёсткий, как рельсы. Запомните один шаблон — и вы уже умеете строить предложения.</p>
+
+  <div class="svo">
+    <div class="s1"><b>КТО</b><span>подлежащее</span></div>
+    <div class="s2"><b>ДЕЛАЕТ</b><span>глагол</span></div>
+    <div class="s3"><b>ЧТО</b><span>дополнение</span></div>
+    <div class="s4"><b>ГДЕ / КОГДА</b><span>обстоятельство</span></div>
+  </div>
+  <div class="ex"><span class="en"><b>I</b> <b>eat</b> <b>pizza</b> <b>every day</b>.</span><span class="ru">Я ем пиццу каждый день. (Кто → делает → что → когда)</span></div>
+
+  <div class="tip"><span class="ic">💡</span><div><b>Главное правило №1:</b> в английском предложении <b>всегда есть глагол</b>. По-русски мы говорим «Я студент» — без глагола. По-английски обязательно: «I <b>am</b> a student».</div></div>
+
+  <h3>Местоимения — ваши первые 7 слов</h3>
+  <p class="lead">Местоимения заменяют имена: вместо «Анна» говорим «она». Это самые частые слова языка.</p>
+  <div class="tbl-scroll"><table>
+    <tr><th>Кто</th><th>Перевод</th><th>«Чей?»</th><th>Пример</th></tr>
+    <tr><td><b>I</b></td><td>я</td><td>my — мой</td><td>My name is Ali. <span class="ru-s">Меня зовут Али.</span></td></tr>
+    <tr><td><b>you</b></td><td>ты / вы</td><td>your — твой</td><td>Your book. <span class="ru-s">Твоя книга.</span></td></tr>
+    <tr><td><b>he</b></td><td>он</td><td>his — его</td><td>His car. <span class="ru-s">Его машина.</span></td></tr>
+    <tr><td><b>she</b></td><td>она</td><td>her — её</td><td>Her cat. <span class="ru-s">Её кот.</span></td></tr>
+    <tr><td><b>it</b></td><td>оно (предмет, животное)</td><td>its — его/её</td><td>It is cold. <span class="ru-s">Холодно.</span></td></tr>
+    <tr><td><b>we</b></td><td>мы</td><td>our — наш</td><td>Our home. <span class="ru-s">Наш дом.</span></td></tr>
+    <tr><td><b>they</b></td><td>они</td><td>their — их</td><td>Their dog. <span class="ru-s">Их собака.</span></td></tr>
+  </table></div>
+
+  <h3>Множественное число: один → много</h3>
+  <div class="grid3">
+    <div class="card soft"><span class="tag g">Правило</span><h4>+ s</h4><p>cat → cat<b style="color:var(--green)">s</b> · book → book<b style="color:var(--green)">s</b><br>Просто добавьте s в конце.</p></div>
+    <div class="card soft"><span class="tag o">Шипящие</span><h4>+ es</h4><p>bus → bus<b style="color:var(--orange)">es</b> · box → box<b style="color:var(--orange)">es</b><br>После s, x, ch, sh — добавляем es.</p></div>
+    <div class="card soft"><span class="tag r">Исключения</span><h4>Запомнить</h4><p>man → men · woman → women<br>child → children · foot → feet<br>mouse → mice</p></div>
+  </div>
+</section>
+
+<!-- ================= TO BE ================= -->
+<section id="tobe">
+  <div class="sec-head"><span class="lvl a1">A1</span><h2>Глагол to be — самый важный глагол</h2></div>
+  <p class="lead">To be значит «быть, являться, находиться». Русские его не переводят («Я — врач»), а в английском без него нельзя. У него три формы, и выбор зависит от того, КТО действует.</p>
+  <div class="grid3">
+    <div class="card"><span class="tag b">am</span><h4>только с I</h4><div class="ex"><span class="en">I <b>am</b> happy.</span><span class="ru">Я счастлив.</span></div></div>
+    <div class="card"><span class="tag b">is</span><h4>he / she / it</h4><div class="ex"><span class="en">She <b>is</b> a doctor.</span><span class="ru">Она врач.</span></div></div>
+    <div class="card"><span class="tag b">are</span><h4>you / we / they</h4><div class="ex"><span class="en">They <b>are</b> friends.</span><span class="ru">Они друзья.</span></div></div>
+  </div>
+  <h3>Три типа предложений с to be</h3>
+  <div class="ex plus"><span class="en">✅ He <b>is</b> at home.</span><span class="ru">Утверждение: Он дома.</span></div>
+  <div class="ex minus"><span class="en">❌ He <b>is not</b> (isn't) at home.</span><span class="ru">Отрицание: добавьте not после to be.</span></div>
+  <div class="ex q"><span class="en">❓ <b>Is</b> he at home?</span><span class="ru">Вопрос: to be прыгает в начало.</span></div>
+  <div class="tip good"><span class="ic">🎯</span><div><b>Лайфхак:</b> вопрос с to be — это просто «перевёрнутое» утверждение. He is → Is he? You are → Are you? Больше ничего не нужно.</div></div>
+</section>
+
+<!-- ================= ARTICLES ================= -->
+<section id="articles">
+  <div class="sec-head"><span class="lvl a1">A1</span><h2>Артикли: a, an, the</h2></div>
+  <p class="lead">В русском артиклей нет, поэтому они кажутся странными. Думайте так: <b>a/an</b> = «какой-то, один из многих», <b>the</b> = «тот самый, конкретный».</p>
+  <div class="grid3">
+    <div class="card"><span class="tag g">a / an</span><h4>«какой-то один»</h4><p>Впервые говорим о предмете. <b>an</b> — перед гласным звуком: an apple, an hour.</p><div class="ex"><span class="en">I see <b>a</b> dog.</span><span class="ru">Я вижу (какую-то) собаку.</span></div></div>
+    <div class="card"><span class="tag b">the</span><h4>«тот самый»</h4><p>Оба собеседника понимают, о чём речь. Или предмет один в мире: the sun, the internet.</p><div class="ex"><span class="en"><b>The</b> dog is big.</span><span class="ru">(Та самая) собака — большая.</span></div></div>
+    <div class="card"><span class="tag o">без артикля</span><h4>«вообще»</h4><p>Множественное число «вообще», имена, страны, языки: I like dogs. I speak English.</p><div class="ex"><span class="en">I love <b>music</b>.</span><span class="ru">Я люблю музыку (в целом).</span></div></div>
+  </div>
+  <div class="tip"><span class="ic">💡</span><div><b>Мини-история:</b> «I saw <b>a</b> cat. <b>The</b> cat was black». Первый раз — «a» (какой-то кот), второй раз — «the» (тот самый кот, о котором уже сказали).</div></div>
+</section>
+
+<!-- ================= TENSES CORE ================= -->
+<section id="tenses">
+  <div class="sec-head"><span class="lvl a1">A1–A2</span><h2>Первые времена: говорим о настоящем, прошлом и будущем</h2></div>
+  <p class="lead">Время в английском — это ответ на два вопроса: <b>КОГДА</b> происходит действие и <b>КАК</b> оно происходит (регулярно? прямо сейчас? уже закончилось?). Начнём с четырёх главных.</p>
+
+  <h3>1. Present Simple — что бывает регулярно</h3>
+  <p class="lead">Привычки, расписания, факты. Слова-подсказки: every day, usually, often, never.</p>
+  <div class="tl-cap">Действие повторяется всё время — точки по всей линии:</div>
+  <div class="tl">
+    <div class="tl-line"></div><div class="tl-now"></div>
+    <div class="tl-dot" style="left:10%"></div><div class="tl-dot" style="left:30%"></div><div class="tl-dot" style="left:50%"></div><div class="tl-dot" style="left:70%"></div><div class="tl-dot" style="left:90%"></div>
+    <span class="tl-lab" style="left:10%">прошлое</span><span class="tl-lab" style="left:50%">сейчас</span><span class="tl-lab" style="left:90%">будущее</span>
+  </div>
+  <div class="formula"><span class="chip s">Кто</span><span class="plusmark">+</span><span class="chip v">глагол (+s для he/she/it)</span></div>
+  <div class="ex plus"><span class="en">I <b>work</b> every day. / She <b>works</b> every day.</span><span class="ru">Я работаю каждый день. / Она работает каждый день.</span></div>
+  <div class="ex minus"><span class="en">I <b>don't</b> work. / She <b>doesn't</b> work.</span><span class="ru">Отрицание — через don't / doesn't.</span></div>
+  <div class="ex q"><span class="en"><b>Do</b> you work? / <b>Does</b> she work?</span><span class="ru">Вопрос — через Do / Does в начале.</span></div>
+  <div class="tip warn"><span class="ic">⚠️</span><div><b>Главная ошибка новичков:</b> забывать <b>-s</b> для he/she/it. Запомните: он/она/оно — особенные, им нужна «корона» -s: he play<b>s</b>, she like<b>s</b>. А в вопросах и отрицаниях -s забирает себе does.</div></div>
+
+  <h3>2. Present Continuous — что происходит прямо сейчас</h3>
+  <p class="lead">Действие в процессе, в эту минуту. Слова-подсказки: now, right now, at the moment, look!</p>
+  <div class="tl-cap">Действие длится вокруг момента «сейчас»:</div>
+  <div class="tl">
+    <div class="tl-line"></div><div class="tl-now"></div>
+    <div class="tl-zone" style="left:40%;width:20%"></div>
+    <span class="tl-lab" style="left:10%">прошлое</span><span class="tl-lab" style="left:50%">сейчас</span><span class="tl-lab" style="left:90%">будущее</span>
+  </div>
+  <div class="formula"><span class="chip s">Кто</span><span class="plusmark">+</span><span class="chip o">am / is / are</span><span class="plusmark">+</span><span class="chip v">глагол + ing</span></div>
+  <div class="ex plus"><span class="en">I <b>am reading</b> now.</span><span class="ru">Я читаю прямо сейчас.</span></div>
+  <div class="ex"><span class="en">She <b>is cooking</b>. / They <b>are playing</b>.</span><span class="ru">Она готовит (сейчас). / Они играют (сейчас).</span></div>
+  <div class="tip"><span class="ic">🧠</span><div><b>Как выбрать?</b> Спросите себя: это происходит вообще/регулярно → Simple (I work). Это происходит в данную секунду → Continuous (I am working).</div></div>
+
+  <h3>3. Past Simple — что было в прошлом</h3>
+  <p class="lead">Законченное действие в прошлом. Слова-подсказки: yesterday, last week, in 2020, ago.</p>
+  <div class="tl-cap">Действие случилось и закончилось в прошлом:</div>
+  <div class="tl">
+    <div class="tl-line"></div><div class="tl-now"></div>
+    <div class="tl-dot" style="left:22%"></div>
+    <span class="tl-lab" style="left:22%">вчера</span><span class="tl-lab" style="left:50%">сейчас</span><span class="tl-lab" style="left:90%">будущее</span>
+  </div>
+  <div class="formula"><span class="chip s">Кто</span><span class="plusmark">+</span><span class="chip v">глагол + ed (или 2-я форма)</span></div>
+  <div class="ex plus"><span class="en">I <b>worked</b> yesterday. / I <b>went</b> home.</span><span class="ru">Я работал вчера. / Я пошёл домой (go → went — неправильный глагол).</span></div>
+  <div class="ex minus"><span class="en">I <b>didn't</b> work.</span><span class="ru">Я не работал. (didn't + обычная форма глагола!)</span></div>
+  <div class="ex q"><span class="en"><b>Did</b> you work?</span><span class="ru">Ты работал? (Did в начале + обычная форма)</span></div>
+
+  <h3>Топ-10 неправильных глаголов (выучите их первыми)</h3>
+  <div class="tbl-scroll"><table>
+    <tr><th>Глагол (V1)</th><th>Прошедшее (V2)</th><th>Причастие (V3)</th><th>Перевод</th></tr>
+    <tr><td>be</td><td><b>was / were</b></td><td>been</td><td>быть</td></tr>
+    <tr><td>go</td><td><b>went</b></td><td>gone</td><td>идти</td></tr>
+    <tr><td>have</td><td><b>had</b></td><td>had</td><td>иметь</td></tr>
+    <tr><td>do</td><td><b>did</b></td><td>done</td><td>делать</td></tr>
+    <tr><td>say</td><td><b>said</b></td><td>said</td><td>сказать</td></tr>
+    <tr><td>get</td><td><b>got</b></td><td>got</td><td>получать</td></tr>
+    <tr><td>make</td><td><b>made</b></td><td>made</td><td>делать, создавать</td></tr>
+    <tr><td>see</td><td><b>saw</b></td><td>seen</td><td>видеть</td></tr>
+    <tr><td>take</td><td><b>took</b></td><td>taken</td><td>брать</td></tr>
+    <tr><td>know</td><td><b>knew</b></td><td>known</td><td>знать</td></tr>
+  </table></div>
+
+  <h3>4. Будущее: will и going to</h3>
+  <div class="grid2">
+    <div class="card"><span class="tag b">will</span><h4>Решил в момент речи, обещание, прогноз</h4><div class="ex"><span class="en">I <b>will help</b> you.</span><span class="ru">Я помогу тебе (только что решил).</span></div><div class="ex"><span class="en">It <b>will rain</b> tomorrow.</span><span class="ru">Завтра будет дождь (прогноз).</span></div></div>
+    <div class="card"><span class="tag g">going to</span><h4>План был заранее, или всё к этому идёт</h4><div class="ex"><span class="en">I <b>am going to buy</b> a car.</span><span class="ru">Я собираюсь купить машину (уже планировал).</span></div><div class="ex"><span class="en">Look at the clouds! It <b>is going to rain</b>.</span><span class="ru">Посмотри на тучи! Сейчас пойдёт дождь (очевидно по признакам).</span></div></div>
+  </div>
+
+  <h3>5. Present Perfect — мост между прошлым и настоящим</h3>
+  <p class="lead">Самое «нерусское» время. Действие было в прошлом, но важен <b>результат сейчас</b>. Слова-подсказки: already, just, yet, ever, never.</p>
+  <div class="tl-cap">Действие в прошлом → результат тянется к «сейчас»:</div>
+  <div class="tl">
+    <div class="tl-line"></div><div class="tl-now"></div>
+    <div class="tl-dot" style="left:25%"></div>
+    <div class="tl-zone" style="left:26%;width:24%;opacity:.35"></div>
+    <div class="tl-arrow" style="left:50%">→</div>
+    <span class="tl-lab" style="left:25%">действие</span><span class="tl-lab" style="left:50%">результат сейчас</span>
+  </div>
+  <div class="formula"><span class="chip s">Кто</span><span class="plusmark">+</span><span class="chip o">have / has</span><span class="plusmark">+</span><span class="chip v">V3 (3-я форма)</span></div>
+  <div class="ex plus"><span class="en">I <b>have lost</b> my keys.</span><span class="ru">Я потерял ключи (и сейчас не могу войти — результат важен).</span></div>
+  <div class="ex"><span class="en">She <b>has been</b> to Paris.</span><span class="ru">Она бывала в Париже (есть такой опыт).</span></div>
+  <div class="tip"><span class="ic">🧠</span><div><b>Past Simple vs Present Perfect:</b> если есть точное время (yesterday, in 2020) — только Past Simple: «I lost my keys <b>yesterday</b>». Если важен результат сейчас, а когда — неважно — Present Perfect: «I <b>have lost</b> my keys».</div></div>
+</section>
+
+<!-- ================= ALL 12 TENSES ================= -->
+<section id="all12">
+  <div class="sec-head"><span class="lvl b2">B1–B2</span><h2>Все 12 времён на одной схеме</h2></div>
+  <p class="lead">Система проста: 3 времени (прошлое, настоящее, будущее) × 4 аспекта (просто факт, процесс, результат, длительный процесс с результатом) = 12 времён. Глагол везде один — work.</p>
+
+  <div class="tense-row-lab">Simple — просто факт</div>
+  <div class="grid3">
+    <div class="tense-card"><h4>Past Simple</h4><span class="f">V2 / -ed</span><p class="use">Факт в прошлом</p><div class="ex"><span class="en">I <b>worked</b> yesterday.</span><span class="ru">Я работал вчера.</span></div></div>
+    <div class="tense-card"><h4>Present Simple</h4><span class="f">V1 (+s)</span><p class="use">Факт, привычка</p><div class="ex"><span class="en">I <b>work</b> every day.</span><span class="ru">Я работаю каждый день.</span></div></div>
+    <div class="tense-card"><h4>Future Simple</h4><span class="f">will + V1</span><p class="use">Факт в будущем</p><div class="ex"><span class="en">I <b>will work</b> tomorrow.</span><span class="ru">Я буду работать завтра.</span></div></div>
+  </div>
+
+  <div class="tense-row-lab">Continuous — процесс в моменте</div>
+  <div class="grid3">
+    <div class="tense-card"><h4>Past Continuous</h4><span class="f">was/were + Ving</span><p class="use">Процесс в момент прошлого</p><div class="ex"><span class="en">I <b>was working</b> at 5 pm.</span><span class="ru">Я работал (был в процессе) в 5 часов.</span></div></div>
+    <div class="tense-card"><h4>Present Continuous</h4><span class="f">am/is/are + Ving</span><p class="use">Процесс прямо сейчас</p><div class="ex"><span class="en">I <b>am working</b> now.</span><span class="ru">Я работаю сейчас.</span></div></div>
+    <div class="tense-card"><h4>Future Continuous</h4><span class="f">will be + Ving</span><p class="use">Процесс в момент будущего</p><div class="ex"><span class="en">I <b>will be working</b> at 5 pm.</span><span class="ru">Завтра в 5 я буду работать.</span></div></div>
+  </div>
+
+  <div class="tense-row-lab">Perfect — результат к моменту</div>
+  <div class="grid3">
+    <div class="tense-card"><h4>Past Perfect</h4><span class="f">had + V3</span><p class="use">Сделано ДО другого момента в прошлом</p><div class="ex"><span class="en">I <b>had finished</b> before he came.</span><span class="ru">Я закончил до того, как он пришёл.</span></div></div>
+    <div class="tense-card"><h4>Present Perfect</h4><span class="f">have/has + V3</span><p class="use">Результат важен сейчас</p><div class="ex"><span class="en">I <b>have finished</b> the report.</span><span class="ru">Я закончил отчёт (он готов).</span></div></div>
+    <div class="tense-card"><h4>Future Perfect</h4><span class="f">will have + V3</span><p class="use">Будет сделано К моменту будущего</p><div class="ex"><span class="en">I <b>will have finished</b> by 5 pm.</span><span class="ru">К пяти часам я уже закончу.</span></div></div>
+  </div>
+
+  <div class="tense-row-lab">Perfect Continuous — длилось и длится</div>
+  <div class="grid3">
+    <div class="tense-card"><h4>Past Perfect Continuous</h4><span class="f">had been + Ving</span><p class="use">Длилось до момента в прошлом</p><div class="ex"><span class="en">I <b>had been working</b> for 2 hours when he called.</span><span class="ru">Я работал уже 2 часа, когда он позвонил.</span></div></div>
+    <div class="tense-card"><h4>Present Perfect Continuous</h4><span class="f">have/has been + Ving</span><p class="use">Началось в прошлом, длится до сих пор</p><div class="ex"><span class="en">I <b>have been working</b> for 2 hours.</span><span class="ru">Я работаю уже 2 часа (и продолжаю).</span></div></div>
+    <div class="tense-card"><h4>Future Perfect Continuous</h4><span class="f">will have been + Ving</span><p class="use">Будет длиться к моменту будущего</p><div class="ex"><span class="en">By June I <b>will have been working</b> here for a year.</span><span class="ru">К июню будет год, как я здесь работаю.</span></div></div>
+  </div>
+
+  <div class="tip good"><span class="ic">🎯</span><div><b>Секрет:</b> в реальной речи 80% времени используются всего 5 времён: Present Simple, Past Simple, Present Continuous, Present Perfect и Future Simple. Сначала доведите их до автоматизма, остальные подтянутся.</div></div>
+</section>
+
+<!-- ================= MODALS ================= -->
+<section id="modals">
+  <div class="sec-head"><span class="lvl b1">B1</span><h2>Модальные глаголы: can, must, should, may</h2></div>
+  <p class="lead">Модальные глаголы добавляют оттенок: могу, должен, стоит, можно. Они очень удобные: не меняются по лицам и после них всегда простая форма глагола (без to и без -s).</p>
+  <div class="grid4">
+    <div class="card soft"><span class="tag g">can</span><h4>могу, умею</h4><div class="ex"><span class="en">I <b>can</b> swim.</span><span class="ru">Я умею плавать.</span></div></div>
+    <div class="card soft"><span class="tag r">must</span><h4>должен (строго)</h4><div class="ex"><span class="en">You <b>must</b> stop.</span><span class="ru">Ты обязан остановиться.</span></div></div>
+    <div class="card soft"><span class="tag o">should</span><h4>стоит, совет</h4><div class="ex"><span class="en">You <b>should</b> rest.</span><span class="ru">Тебе стоит отдохнуть.</span></div></div>
+    <div class="card soft"><span class="tag b">may</span><h4>можно, возможно</h4><div class="ex"><span class="en">It <b>may</b> rain.</span><span class="ru">Возможно, будет дождь.</span></div></div>
+  </div>
+  <div class="tip warn"><span class="ic">⚠️</span><div><b>Важно:</b> have to ≈ must, но мягче — «приходится». А вот mustn't и don't have to — совсем разное: mustn't = нельзя, don't have to = можно не делать.</div></div>
+</section>
+
+<!-- ================= COMPARISON ================= -->
+<section id="compare">
+  <div class="sec-head"><span class="lvl a2">A2</span><h2>Степени сравнения: big → bigger → the biggest</h2></div>
+  <p class="lead">Короткие слова меняют окончание, длинные — берут помощников more / the most.</p>
+  <div class="grid2">
+    <div class="card"><span class="tag g">Короткие (1–2 слога)</span><h4>+ er / + est</h4>
+      <div class="svo" style="margin:12px 0">
+        <div class="s1"><b>big</b><span>большой</span></div>
+        <div class="s2"><b>bigger</b><span>больше</span></div>
+        <div class="s3"><b>the biggest</b><span>самый большой</span></div>
+      </div>
+      <div class="ex"><span class="en">My city is <b>bigger</b> than yours.</span><span class="ru">Мой город больше твоего.</span></div></div>
+    <div class="card"><span class="tag b">Длинные (2+ слога)</span><h4>more / the most</h4>
+      <div class="svo" style="margin:12px 0">
+        <div class="s1"><b>beautiful</b><span>красивый</span></div>
+        <div class="s2"><b>more beautiful</b><span>красивее</span></div>
+        <div class="s3"><b>the most beautiful</b><span>самый красивый</span></div>
+      </div>
+      <div class="ex"><span class="en">This is <b>the most beautiful</b> place.</span><span class="ru">Это самое красивое место.</span></div></div>
+  </div>
+  <div class="tip warn"><span class="ic">⚠️</span><div><b>Исключения (выучить):</b> good → better → the best · bad → worse → the worst · far → further → the furthest · little → less → the least.</div></div>
+</section>
+
+<!-- ================= PREPOSITIONS ================= -->
+<section id="prep">
+  <div class="sec-head"><span class="lvl a2">A2</span><h2>Предлоги in / on / at — время и место</h2></div>
+  <p class="lead">Представьте воронку: <b>in</b> — большое (год, страна), <b>on</b> — среднее (день, поверхность), <b>at</b> — точка (час, точное место).</p>
+  <div class="grid3">
+    <div class="card"><span class="tag b">in — большое</span><h4>Время: месяцы, годы, сезоны</h4><p><b>in</b> May, <b>in</b> 2025, <b>in</b> winter</p><h4 style="margin-top:10px">Место: внутри</h4><p><b>in</b> Bishkek, <b>in</b> the room, <b>in</b> a box</p></div>
+    <div class="card"><span class="tag g">on — среднее</span><h4>Время: дни и даты</h4><p><b>on</b> Monday, <b>on</b> May 5th</p><h4 style="margin-top:10px">Место: на поверхности</h4><p><b>on</b> the table, <b>on</b> the wall, <b>on</b> the bus</p></div>
+    <div class="card"><span class="tag o">at — точка</span><h4>Время: часы</h4><p><b>at</b> 5 o'clock, <b>at</b> noon, <b>at</b> night</p><h4 style="margin-top:10px">Место: точка на карте</h4><p><b>at</b> home, <b>at</b> school, <b>at</b> the bus stop</p></div>
+  </div>
+  <div class="ex"><span class="en">I was born <b>in</b> 2005, <b>on</b> May 5th, <b>at</b> 6 am.</span><span class="ru">Я родился в 2005-м (in — год), 5 мая (on — дата), в 6 утра (at — час).</span></div>
+</section>
+
+<!-- ================= CONDITIONALS ================= -->
+<section id="cond">
+  <div class="sec-head"><span class="lvl b1">B1–B2</span><h2>Условные предложения: 4 типа «если»</h2></div>
+  <p class="lead">Все предложения с «если» различаются одним: насколько ситуация реальна. Смотрите на шкалу вероятности в каждой карточке.</p>
+  <div class="grid2">
+    <div class="card"><span class="tag g">Zero — всегда так</span>
+      <div class="prob"><i style="width:100%;background:var(--green)"></i></div><span class="prob-lab">100% — закон природы, факт</span>
+      <div class="formula" style="font-size:13px"><span class="chip s">If + Present</span><span class="plusmark">,</span><span class="chip v">Present</span></div>
+      <div class="ex"><span class="en">If you <b>heat</b> ice, it <b>melts</b>.</span><span class="ru">Если нагреть лёд, он тает. (всегда)</span></div></div>
+    <div class="card"><span class="tag b">First — реальное будущее</span>
+      <div class="prob"><i style="width:70%;background:var(--blue)"></i></div><span class="prob-lab">Вполне возможно</span>
+      <div class="formula" style="font-size:13px"><span class="chip s">If + Present</span><span class="plusmark">,</span><span class="chip v">will + V1</span></div>
+      <div class="ex"><span class="en">If it <b>rains</b>, I <b>will stay</b> home.</span><span class="ru">Если пойдёт дождь, я останусь дома.</span></div></div>
+    <div class="card"><span class="tag o">Second — фантазия о настоящем</span>
+      <div class="prob"><i style="width:15%;background:var(--orange)"></i></div><span class="prob-lab">Маловероятно / нереально сейчас</span>
+      <div class="formula" style="font-size:13px"><span class="chip s">If + Past</span><span class="plusmark">,</span><span class="chip v">would + V1</span></div>
+      <div class="ex"><span class="en">If I <b>had</b> a million, I <b>would travel</b>.</span><span class="ru">Если бы у меня был миллион, я бы путешествовал. (но его нет)</span></div></div>
+    <div class="card"><span class="tag r">Third — сожаление о прошлом</span>
+      <div class="prob"><i style="width:4%;background:var(--red)"></i></div><span class="prob-lab">0% — прошлое не изменить</span>
+      <div class="formula" style="font-size:13px"><span class="chip s">If + had V3</span><span class="plusmark">,</span><span class="chip v">would have V3</span></div>
+      <div class="ex"><span class="en">If I <b>had studied</b>, I <b>would have passed</b>.</span><span class="ru">Если бы я учился (тогда), я бы сдал (но не сдал).</span></div></div>
+  </div>
+</section>
+
+<!-- ================= PASSIVE ================= -->
+<section id="passive">
+  <div class="sec-head"><span class="lvl b2">B2</span><h2>Пассивный залог: когда важно «что сделано», а не «кто сделал»</h2></div>
+  <p class="lead">Актив: «Строители построили дом». Пассив: «Дом был построен». Пассив нужен, когда исполнитель неважен или неизвестен.</p>
+  <div class="formula"><span class="chip s">Предмет</span><span class="plusmark">+</span><span class="chip o">be (в нужном времени)</span><span class="plusmark">+</span><span class="chip v">V3</span></div>
+  <div class="grid2">
+    <div class="card soft"><span class="tag b">Актив — кто делает</span>
+      <div class="ex"><span class="en">People <b>speak</b> English everywhere.</span><span class="ru">Люди говорят на английском везде.</span></div>
+      <div class="ex"><span class="en">Someone <b>stole</b> my bike.</span><span class="ru">Кто-то украл мой велосипед.</span></div></div>
+    <div class="card soft"><span class="tag v">Пассив — что происходит с предметом</span>
+      <div class="ex"><span class="en">English <b>is spoken</b> everywhere.</span><span class="ru">На английском говорят везде.</span></div>
+      <div class="ex"><span class="en">My bike <b>was stolen</b>.</span><span class="ru">Мой велосипед украли. (кто — неизвестно)</span></div></div>
+  </div>
+
+  <h3>Косвенная речь: пересказываем чужие слова</h3>
+  <p class="lead">Когда пересказываем, время делает шаг назад: настоящее → прошедшее.</p>
+  <div class="tbl-scroll"><table>
+    <tr><th>Прямая речь</th><th>Косвенная речь</th></tr>
+    <tr><td>«I <b>work</b> here» <span class="ru-s">(Present Simple)</span></td><td>He said he <b>worked</b> there. <span class="ru-s">(Past Simple)</span></td></tr>
+    <tr><td>«I <b>am working</b>» <span class="ru-s">(Present Continuous)</span></td><td>He said he <b>was working</b>. <span class="ru-s">(Past Continuous)</span></td></tr>
+    <tr><td>«I <b>will come</b>» <span class="ru-s">(will)</span></td><td>He said he <b>would come</b>. <span class="ru-s">(would)</span></td></tr>
+    <tr><td>«I <b>worked</b>» <span class="ru-s">(Past Simple)</span></td><td>He said he <b>had worked</b>. <span class="ru-s">(Past Perfect)</span></td></tr>
+  </table></div>
+
+  <h3>Герундий или инфинитив: doing или to do?</h3>
+  <div class="grid2">
+    <div class="card"><span class="tag g">+ глагол-ing</span><h4>После: enjoy, finish, mind, keep, suggest</h4><div class="ex"><span class="en">I enjoy <b>reading</b>.</span><span class="ru">Мне нравится читать.</span></div><div class="ex"><span class="en">She finished <b>working</b>.</span><span class="ru">Она закончила работать.</span></div></div>
+    <div class="card"><span class="tag b">+ to глагол</span><h4>После: want, decide, hope, plan, need</h4><div class="ex"><span class="en">I want <b>to learn</b> English.</span><span class="ru">Я хочу выучить английский.</span></div><div class="ex"><span class="en">We decided <b>to stay</b>.</span><span class="ru">Мы решили остаться.</span></div></div>
+  </div>
+
+  <h3>Придаточные с who / which / that</h3>
+  <div class="grid3">
+    <div class="card soft"><span class="tag b">who</span><h4>о людях</h4><div class="ex"><span class="en">The man <b>who</b> called me…</span><span class="ru">Человек, который мне позвонил…</span></div></div>
+    <div class="card soft"><span class="tag g">which</span><h4>о вещах</h4><div class="ex"><span class="en">The book <b>which</b> I read…</span><span class="ru">Книга, которую я прочитал…</span></div></div>
+    <div class="card soft"><span class="tag o">that</span><h4>универсальное</h4><div class="ex"><span class="en">The car <b>that</b> I bought…</span><span class="ru">Машина, которую я купил…</span></div></div>
+  </div>
+</section>
+
+<!-- ================= PRO ================= -->
+<section id="pro">
+  <div class="sec-head"><span class="lvl c1">C1</span><h2>Pro-уровень: конструкции, которые выделяют вас</h2></div>
+  <p class="lead">Эти конструкции не обязательны для общения, но именно они отличают продвинутого говорящего.</p>
+  <div class="grid2">
+    <div class="card"><span class="tag v">wish — сожаление</span><h4>Жаль, что не так</h4>
+      <div class="ex"><span class="en">I wish I <b>knew</b> the answer.</span><span class="ru">Жаль, что я не знаю ответ (сейчас). — Past после wish.</span></div>
+      <div class="ex"><span class="en">I wish I <b>had studied</b> more.</span><span class="ru">Жаль, что я не учился больше (в прошлом). — Past Perfect.</span></div></div>
+    <div class="card"><span class="tag v">Инверсия — эффектный акцент</span><h4>Отрицание вперёд → порядок как в вопросе</h4>
+      <div class="ex"><span class="en"><b>Never have I seen</b> such beauty.</span><span class="ru">Никогда я не видел такой красоты.</span></div>
+      <div class="ex"><span class="en"><b>Not only did he win</b>, he set a record.</span><span class="ru">Он не только победил, но и поставил рекорд.</span></div></div>
+    <div class="card"><span class="tag v">Смешанные условные</span><h4>Прошлое влияет на настоящее</h4>
+      <div class="ex"><span class="en">If I <b>had saved</b> money, I <b>would be</b> rich now.</span><span class="ru">Если бы я копил деньги (тогда), сейчас я был бы богат.</span></div></div>
+    <div class="card"><span class="tag v">used to — было, но прошло</span><h4>Привычки из прошлого</h4>
+      <div class="ex"><span class="en">I <b>used to play</b> football.</span><span class="ru">Раньше я играл в футбол (а теперь нет).</span></div>
+      <div class="ex"><span class="en">I <b>am used to waking up</b> early.</span><span class="ru">Я привык вставать рано. (другая конструкция!)</span></div></div>
+  </div>
+</section>
+
+<!-- ================= PLAN ================= -->
+<section id="plan">
+  <div class="sec-head"><h2>📆 Как учиться по этому гайду</h2></div>
+  <p class="lead">Грамматика — это скелет. Чтобы она ожила, каждую тему нужно сразу использовать: сказать, написать, услышать.</p>
+  <div class="grid4">
+    <div class="card soft"><span class="tag b">Шаг 1</span><h4>Одна тема = одна неделя</h4><p>Не глотайте всё сразу. Одна тема из гайда в неделю — отличный темп.</p></div>
+    <div class="card soft"><span class="tag g">Шаг 2</span><h4>10 своих примеров</h4><p>После каждой темы напишите 10 предложений про свою жизнь. Про себя запоминается лучше.</p></div>
+    <div class="card soft"><span class="tag o">Шаг 3</span><h4>15 минут каждый день</h4><p>Лучше 15 минут ежедневно, чем 3 часа раз в неделю. Мозг любит повторения.</p></div>
+    <div class="card soft"><span class="tag v">Шаг 4</span><h4>Возвращайтесь к схемам</h4><p>Забыли время или предлог? Откройте нужный раздел и освежите за минуту.</p></div>
+  </div>
+  <div class="tip good"><span class="ic">🚀</span><div><b>Порядок изучения:</b> порядок слов → to be → артикли → Present Simple → Present Continuous → Past Simple → будущее → Present Perfect → модальные → условные → пассив → остальные времена → Pro-конструкции. Именно в таком порядке построен этот гайд.</div></div>
+</section>
+
+</main>
+
+<footer>
+  Английский: от нуля до Pro · Вся грамматика в одном месте · Учитесь в своём темпе 🌱
+</footer>
+
+<script>
+const links=[...document.querySelectorAll('nav a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const obs=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      const i=secs.indexOf(e.target);
+      if(i>-1){links.forEach(l=>l.classList.remove('on'));links[i].classList.add('on');
+        links[i].scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});}
+    }
+  });
+},{rootMargin:'-40% 0px -55% 0px'});
+secs.forEach(s=>s&&obs.observe(s));
+</script>
+</body>
+</html>
