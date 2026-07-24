@@ -1,0 +1,2256 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Английский: от нуля до Pro — Интерактивный гайд по грамматике</title>
+  <meta name="description"
+    content="Полный интерактивный гайд по грамматике английского языка: от A0 до C1. Схемы, 12 времён, интерактивный тренажёр и отслеживание прогресса.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+   IMPECCABLE DESIGN SYSTEM & TOKENS
+   ========================================================================== */
+    :root {
+      /* Color Palette - Light Mode */
+      --bg-primary: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-surface-elevated: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-hover: #e2e8f0;
+      --border-color: #e2e8f0;
+      --border-focus: #3b82f6;
+
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --accent-blue: #2563eb;
+      --accent-blue-subtle: #eff6ff;
+      --accent-blue-border: #bfdbfe;
+
+      --accent-green: #059669;
+      --accent-green-subtle: #ecfdf5;
+      --accent-green-border: #a7f3d0;
+
+      --accent-amber: #d97706;
+      --accent-amber-subtle: #fffbeb;
+      --accent-amber-border: #fde68a;
+
+      --accent-rose: #e11d48;
+      --accent-rose-subtle: #fff1f2;
+      --accent-rose-border: #fecdd3;
+
+      --accent-purple: #7c3aed;
+      --accent-purple-subtle: #f5f3ff;
+      --accent-purple-border: #ddd6fe;
+
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+      --shadow-glow: 0 0 20px rgba(37, 99, 235, 0.15);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-full: 9999px;
+
+      --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #0b0f19;
+      --bg-surface: #111827;
+      --bg-surface-elevated: #1f2937;
+      --bg-subtle: #1e293b;
+      --bg-hover: #334155;
+      --border-color: #1f2937;
+      --border-focus: #60a5fa;
+
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --accent-blue: #3b82f6;
+      --accent-blue-subtle: rgba(59, 130, 246, 0.12);
+      --accent-blue-border: rgba(59, 130, 246, 0.3);
+
+      --accent-green: #10b981;
+      --accent-green-subtle: rgba(16, 185, 129, 0.12);
+      --accent-green-border: rgba(16, 185, 129, 0.3);
+
+      --accent-amber: #f59e0b;
+      --accent-amber-subtle: rgba(245, 158, 11, 0.12);
+      --accent-amber-border: rgba(245, 158, 11, 0.3);
+
+      --accent-rose: #f43f5e;
+      --accent-rose-subtle: rgba(244, 63, 94, 0.12);
+      --accent-rose-border: rgba(244, 63, 94, 0.3);
+
+      --accent-purple: #8b5cf6;
+      --accent-purple-subtle: rgba(139, 92, 246, 0.12);
+      --accent-purple-border: rgba(139, 92, 246, 0.3);
+
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.6);
+      --shadow-glow: 0 0 25px rgba(59, 130, 246, 0.25);
+    }
+
+    /* Base resets & typography */
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      transition: background-color var(--transition-normal), color var(--transition-normal);
+      overflow-x: hidden;
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ==========================================================================
+   HEADER & PROGRESS BAR
+   ========================================================================== */
+    .scroll-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple), var(--accent-green));
+      width: 0%;
+      z-index: 1000;
+      transition: width 0.1s ease-out;
+    }
+
+    /* Top Utility Nav */
+    .top-bar {
+      background: rgba(15, 23, 42, 0.9);
+      color: #fff;
+      padding: 8px 24px;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .top-bar .wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 0;
+    }
+
+    .progress-counter {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+    }
+
+    .progress-pill {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 2px 10px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+    }
+
+    .controls-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .theme-toggle-btn {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all var(--transition-fast);
+    }
+
+    .theme-toggle-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: translateY(-1px);
+    }
+
+    /* Search Modal / Input Bar */
+    .search-container {
+      position: relative;
+      max-width: 280px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      padding: 5px 12px 5px 30px;
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      outline: none;
+      transition: all var(--transition-fast);
+    }
+
+    .search-input::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .search-input:focus {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: #fff;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 13px;
+      opacity: 0.7;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-primary) 100%);
+      border-bottom: 1px solid var(--border-color);
+      padding: 48px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      right: -100px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.12) 0%, rgba(0, 0, 0, 0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero .wrap {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .hero-txt {
+      flex: 1.2;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-blue-subtle);
+      color: var(--accent-blue);
+      border: 1px solid var(--accent-blue-border);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 4px 14px;
+      border-radius: var(--radius-full);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 18px;
+      max-width: 52ch;
+      line-height: 1.6;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 28px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+
+    .hstat {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-color);
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition-fast);
+    }
+
+    .hstat:hover {
+      transform: translateY(-2px);
+    }
+
+    .hstat b {
+      display: block;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--accent-blue);
+    }
+
+    .hstat span {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .hero-visual {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-card-stack {
+      position: relative;
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .glass-preview-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-lg), var(--shadow-glow);
+      position: relative;
+      z-index: 2;
+      backdrop-filter: blur(12px);
+    }
+
+    .glass-preview-card h4 {
+      font-size: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grammar-preview-rule {
+      font-family: 'Fira Code', monospace;
+      background: var(--bg-subtle);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--accent-blue);
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    /* STICKY NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      z-index: 900;
+      backdrop-filter: blur(12px);
+      transition: background-color var(--transition-normal);
+    }
+
+    .nav-in {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+      scrollbar-width: none;
+    }
+
+    .nav-in::-webkit-scrollbar {
+      display: none;
+    }
+
+    nav a {
+      flex: 0 0 auto;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: var(--radius-full);
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: all var(--transition-fast);
+    }
+
+    nav a:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    nav a.on {
+      background: var(--accent-blue);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ==========================================================================
+   SECTIONS & CARDS
+   ========================================================================== */
+    section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 32px 0 14px;
+      letter-spacing: -0.3px;
+    }
+
+    .lvl {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      flex: 0 0 auto;
+      letter-spacing: 0.5px;
+    }
+
+    .lvl.a0 {
+      background: var(--accent-green-subtle);
+      color: var(--accent-green);
+      border: 1px solid var(--accent-green-border);
+    }
+
+    .lvl.a1 {
+      background: var(--accent-blue-subtle);
+      color: var(--accent-blue);
+      border: 1px solid var(--accent-blue-border);
+    }
+
+    .lvl.a2 {
+      background: var(--accent-blue-subtle);
+      color: var(--accent-blue);
+      border: 1px solid var(--accent-blue-border);
+    }
+
+    .lvl.b1 {
+      background: var(--accent-amber-subtle);
+      color: var(--accent-amber);
+      border: 1px solid var(--accent-amber-border);
+    }
+
+    .lvl.b2 {
+      background: var(--accent-amber-subtle);
+      color: var(--accent-amber);
+      border: 1px solid var(--accent-amber-border);
+    }
+
+    .lvl.c1 {
+      background: var(--accent-purple-subtle);
+      color: var(--accent-purple);
+      border: 1px solid var(--accent-purple-border);
+    }
+
+    .lead {
+      color: var(--text-secondary);
+      font-size: 17px;
+      max-width: 76ch;
+      margin-bottom: 24px;
+    }
+
+    /* ROADMAP STYLING & CHECKLIST */
+    .road {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .rstep {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px 14px;
+      position: relative;
+      transition: all var(--transition-fast);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .rstep:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .rstep-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .rstep .badge {
+      font-weight: 800;
+      font-size: 15px;
+      display: inline-block;
+    }
+
+    .rstep h4 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .rstep p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    .rstep .bar {
+      height: 6px;
+      border-radius: var(--radius-full);
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+
+    .rstep .bar i {
+      display: block;
+      height: 100%;
+      border-radius: var(--radius-full);
+    }
+
+    .r1 .badge {
+      color: var(--accent-green);
+    }
+
+    .r1 .bar i {
+      background: var(--accent-green);
+      width: 16%;
+    }
+
+    .r2 .badge {
+      color: var(--accent-blue);
+    }
+
+    .r2 .bar i {
+      background: var(--accent-blue);
+      width: 32%;
+    }
+
+    .r3 .badge {
+      color: var(--accent-blue);
+    }
+
+    .r3 .bar i {
+      background: var(--accent-blue);
+      width: 48%;
+    }
+
+    .r4 .badge {
+      color: var(--accent-amber);
+    }
+
+    .r4 .bar i {
+      background: var(--accent-amber);
+      width: 65%;
+    }
+
+    .r5 .badge {
+      color: var(--accent-amber);
+    }
+
+    .r5 .bar i {
+      background: var(--accent-amber);
+      width: 82%;
+    }
+
+    .r6 .badge {
+      color: var(--accent-purple);
+    }
+
+    .r6 .bar i {
+      background: var(--accent-purple);
+      width: 100%;
+    }
+
+    .topic-checkbox {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      accent-color: var(--accent-blue);
+    }
+
+    /* GRIDS & CARDS */
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .grid3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .grid4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      transition: all var(--transition-fast);
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-focus);
+    }
+
+    .card.soft {
+      background: var(--bg-subtle);
+    }
+
+    .card h4 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      margin-bottom: 10px;
+    }
+
+    .tag.b {
+      background: var(--accent-blue-subtle);
+      color: var(--accent-blue);
+      border: 1px solid var(--accent-blue-border);
+    }
+
+    .tag.g {
+      background: var(--accent-green-subtle);
+      color: var(--accent-green);
+      border: 1px solid var(--accent-green-border);
+    }
+
+    .tag.o {
+      background: var(--accent-amber-subtle);
+      color: var(--accent-amber);
+      border: 1px solid var(--accent-amber-border);
+    }
+
+    .tag.r {
+      background: var(--accent-rose-subtle);
+      color: var(--accent-rose);
+      border: 1px solid var(--accent-rose-border);
+    }
+
+    .tag.v {
+      background: var(--accent-purple-subtle);
+      color: var(--accent-purple);
+      border: 1px solid var(--accent-purple-border);
+    }
+
+    /* EXAMPLES & COPY BUTTON */
+    .ex {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      margin: 10px 0;
+      font-size: 15px;
+      position: relative;
+      transition: border-color var(--transition-fast);
+    }
+
+    .ex:hover {
+      border-color: var(--border-focus);
+    }
+
+    .ex .en {
+      display: block;
+      font-weight: 600;
+      color: var(--text-primary);
+      padding-right: 30px;
+    }
+
+    .ex .en b {
+      color: var(--accent-blue);
+    }
+
+    .ex .ru {
+      display: block;
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .ex.plus {
+      border-left: 4px solid var(--accent-green);
+    }
+
+    .ex.minus {
+      border-left: 4px solid var(--accent-rose);
+    }
+
+    .ex.q {
+      border-left: 4px solid var(--accent-amber);
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      opacity: 0.5;
+      font-size: 14px;
+      transition: opacity var(--transition-fast);
+      color: var(--text-primary);
+    }
+
+    .ex:hover .copy-btn {
+      opacity: 1;
+    }
+
+    /* FORMULA CHIPS */
+    .formula {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 16px 0;
+      font-weight: 700;
+      font-size: 14.5px;
+    }
+
+    .chip {
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      font-family: 'Fira Code', monospace;
+    }
+
+    .chip.s {
+      background: var(--accent-blue-subtle);
+      color: var(--accent-blue);
+      border-color: var(--accent-blue-border);
+    }
+
+    .chip.v {
+      background: var(--accent-green-subtle);
+      color: var(--accent-green);
+      border-color: var(--accent-green-border);
+    }
+
+    .chip.o {
+      background: var(--accent-amber-subtle);
+      color: var(--accent-amber);
+      border-color: var(--accent-amber-border);
+    }
+
+    .chip.x {
+      background: var(--accent-rose-subtle);
+      color: var(--accent-rose);
+      border-color: var(--accent-rose-border);
+    }
+
+    .plusmark {
+      color: var(--text-muted);
+      font-weight: 400;
+      font-size: 16px;
+    }
+
+    /* TIMELINE */
+    .tl {
+      position: relative;
+      height: 80px;
+      margin: 24px 0 12px;
+    }
+
+    .tl-line {
+      position: absolute;
+      top: 36px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--border-color);
+      border-radius: var(--radius-full);
+    }
+
+    .tl-now {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      width: 2px;
+      height: 34px;
+      background: var(--accent-rose);
+    }
+
+    .tl-lab {
+      position: absolute;
+      top: 60px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      transform: translateX(-50%);
+    }
+
+    .tl-dot {
+      position: absolute;
+      top: 30px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+      border: 3px solid var(--bg-surface);
+      box-shadow: 0 0 0 2px var(--accent-blue);
+      transform: translateX(-50%);
+      transition: transform var(--transition-fast);
+    }
+
+    .tl-dot:hover {
+      transform: translateX(-50%) scale(1.3);
+    }
+
+    .tl-zone {
+      position: absolute;
+      top: 32px;
+      height: 12px;
+      border-radius: var(--radius-full);
+      background: var(--accent-blue);
+      opacity: 0.7;
+    }
+
+    .tl-arrow {
+      position: absolute;
+      top: 28px;
+      font-size: 16px;
+      color: var(--accent-blue);
+      font-weight: 800;
+      transform: translateX(-50%);
+    }
+
+    .tl-cap {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    /* TABLES */
+    .table-container {
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      margin: 18px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-color);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    td b {
+      color: var(--accent-blue);
+    }
+
+    td .ru-s {
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+
+    /* Search input inside table header */
+    .table-search-bar {
+      padding: 10px 16px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .table-search-bar input {
+      width: 100%;
+      max-width: 300px;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 13px;
+      outline: none;
+    }
+
+    /* CALLOUT TIPS */
+    .tip {
+      display: flex;
+      gap: 14px;
+      background: var(--accent-blue-subtle);
+      border: 1px solid var(--accent-blue-border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin: 20px 0;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .tip.warn {
+      background: var(--accent-amber-subtle);
+      border-color: var(--accent-amber-border);
+    }
+
+    .tip.good {
+      background: var(--accent-green-subtle);
+      border-color: var(--accent-green-border);
+    }
+
+    .tip .ic {
+      flex: 0 0 auto;
+      font-size: 20px;
+    }
+
+    /* SVO BLOCKS */
+    .svo {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+
+    .svo div {
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      text-align: center;
+      min-width: 130px;
+      flex: 1;
+      border: 1px solid transparent;
+    }
+
+    .svo b {
+      display: block;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .svo span {
+      font-size: 13px;
+      opacity: 0.9;
+      font-weight: 500;
+    }
+
+    .svo .s1 {
+      background: var(--accent-blue-subtle);
+      color: var(--accent-blue);
+      border-color: var(--accent-blue-border);
+    }
+
+    .svo .s2 {
+      background: var(--accent-green-subtle);
+      color: var(--accent-green);
+      border-color: var(--accent-green-border);
+    }
+
+    .svo .s3 {
+      background: var(--accent-amber-subtle);
+      color: var(--accent-amber);
+      border-color: var(--accent-amber-border);
+    }
+
+    .svo .s4 {
+      background: var(--accent-purple-subtle);
+      color: var(--accent-purple);
+      border-color: var(--accent-purple-border);
+    }
+
+    /* 12 TENSES CARDS */
+    .tense-card {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      background: var(--bg-surface);
+      transition: all var(--transition-fast);
+    }
+
+    .tense-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent-blue);
+    }
+
+    .tense-card h4 {
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    .tense-card .f {
+      font-family: 'Fira Code', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-blue);
+      background: var(--accent-blue-subtle);
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: var(--radius-sm);
+      margin: 8px 0;
+      border: 1px solid var(--accent-blue-border);
+    }
+
+    .tense-card .use {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .tense-row-lab {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin: 32px 0 14px;
+    }
+
+    /* INTERACTIVE PRACTICE / QUIZ WIDGET */
+    .quiz-widget {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      margin-top: 32px;
+    }
+
+    .quiz-question {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .quiz-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      text-align: left;
+      transition: all var(--transition-fast);
+    }
+
+    .quiz-btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-focus);
+    }
+
+    .quiz-btn.correct {
+      background: var(--accent-green-subtle);
+      border-color: var(--accent-green);
+      color: var(--accent-green);
+    }
+
+    .quiz-btn.wrong {
+      background: var(--accent-rose-subtle);
+      border-color: var(--accent-rose);
+      color: var(--accent-rose);
+    }
+
+    .quiz-feedback {
+      font-size: 15px;
+      font-weight: 600;
+      display: none;
+    }
+
+    /* FOOTER & BACK TO TOP */
+    footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-color);
+      padding: 40px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      visibility: hidden;
+      transition: all var(--transition-fast);
+      z-index: 800;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-3px);
+      background: #1d4ed8;
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--text-primary);
+      color: var(--bg-primary);
+      padding: 10px 24px;
+      border-radius: var(--radius-full);
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      z-index: 1000;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 900px) {
+      .road {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .grid3,
+      .grid4 {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero .wrap {
+        flex-direction: column;
+        gap: 32px;
+        text-align: center;
+      }
+
+      .hero p {
+        margin: 0 auto;
+      }
+
+      .hero-stats {
+        justify-content: center;
+      }
+
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .wrap {
+        padding: 0 16px;
+      }
+
+      .road {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .grid2,
+      .grid3,
+      .grid4 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 32px;
+      }
+
+      section {
+        padding: 40px 0;
+      }
+
+      .top-bar .wrap {
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .search-container {
+        max-width: 100%;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress-bar" id="progressBar"></div>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="wrap">
+      <div class="progress-counter">
+        <span>Пройдено тем:</span>
+        <span class="progress-pill" id="progressPill">0 / 6</span>
+      </div>
+
+      <div class="controls-group">
+        <!-- Search Input -->
+        <div class="search-container">
+          <span class="search-icon">🔍</span>
+          <input type="text" class="search-input" id="searchInput" placeholder="Поиск по темам...">
+        </div>
+
+        <!-- Theme Switcher -->
+        <button class="theme-toggle-btn" id="themeToggle" aria-label="Переключить тему">
+          <span id="themeIcon">🌙</span>
+          <span id="themeText">Тёмная</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-txt">
+        <span class="kicker">✨ Интерактивный гайд · Грамматика в одном месте</span>
+        <h1>Английский язык:<br>от нуля до <em>Pro</em></h1>
+        <p>Вся грамматика — простыми словами, с интерактивными схемами, тренажёрами и примерами. Идём шаг за шагом: от
+          «I am» до C1.</p>
+
+        <div class="hero-stats">
+          <div class="hstat"><b>17</b><span>тем грамматики</span></div>
+          <div class="hstat"><b>12</b><span>времён на схеме</span></div>
+          <div class="hstat"><b>A0 → C1</b><span>уровни по порядку</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card-stack">
+          <div class="glass-preview-card">
+            <h4>💡 Порядок слов (SVO)</h4>
+            <div class="grammar-preview-rule">Subject + Verb + Object</div>
+            <p style="font-size:14px; color:var(--text-secondary);">
+              <strong>I</strong> <em>eat</em> pizza every day.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= NAV ================= -->
+  <nav>
+    <div class="nav-in">
+      <a href="#road" class="on">Роадмап</a>
+      <a href="#basics">Основы</a>
+      <a href="#tobe">to be</a>
+      <a href="#articles">Артикли</a>
+      <a href="#tenses">Времена</a>
+      <a href="#all12">12 времён</a>
+      <a href="#modals">Модальные</a>
+      <a href="#compare">Сравнение</a>
+      <a href="#prep">Предлоги</a>
+      <a href="#cond">Условные</a>
+      <a href="#passive">Пассив</a>
+      <a href="#pro">Pro-уровень</a>
+      <a href="#quiz">Тренажёр</a>
+      <a href="#plan">План</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+
+    <!-- ================= ROADMAP ================= -->
+    <section id="road" class="searchable-section">
+      <div class="sec-head">
+        <h2>🗺️ Дорожная карта: трекер обучения</h2>
+      </div>
+      <p class="lead">Отмечайте галочками изученные модули, чтобы отслеживать свой прогресс. Прогресс сохраняется
+        автоматически!</p>
+
+      <div class="road">
+        <div class="rstep r1">
+          <div class="rstep-header">
+            <span class="badge">A0</span>
+            <input type="checkbox" class="topic-checkbox" data-topic="0">
+          </div>
+          <h4>Старт</h4>
+          <p>Алфавит, порядок слов, местоимения</p>
+          <div class="bar"><i></i></div>
+        </div>
+
+        <div class="rstep r2">
+          <div class="rstep-header">
+            <span class="badge">A1</span>
+            <input type="checkbox" class="topic-checkbox" data-topic="1">
+          </div>
+          <h4>Выживание</h4>
+          <p>to be, артикли, Present Simple</p>
+          <div class="bar"><i></i></div>
+        </div>
+
+        <div class="rstep r3">
+          <div class="rstep-header">
+            <span class="badge">A2</span>
+            <input type="checkbox" class="topic-checkbox" data-topic="2">
+          </div>
+          <h4>Быт</h4>
+          <p>Прошедшее, будущее, предлоги, сравнения</p>
+          <div class="bar"><i></i></div>
+        </div>
+
+        <div class="rstep r4">
+          <div class="rstep-header">
+            <span class="badge">B1</span>
+            <input type="checkbox" class="topic-checkbox" data-topic="3">
+          </div>
+          <h4>Уверенность</h4>
+          <p>Perfect, модальные, условные 1–2</p>
+          <div class="bar"><i></i></div>
+        </div>
+
+        <div class="rstep r5">
+          <div class="rstep-header">
+            <span class="badge">B2</span>
+            <input type="checkbox" class="topic-checkbox" data-topic="4">
+          </div>
+          <h4>Свобода</h4>
+          <p>Пассив, косвенная речь, все 12 времён</p>
+          <div class="bar"><i></i></div>
+        </div>
+
+        <div class="rstep r6">
+          <div class="rstep-header">
+            <span class="badge">C1</span>
+            <input type="checkbox" class="topic-checkbox" data-topic="5">
+          </div>
+          <h4>Pro</h4>
+          <p>Инверсия, wish, смешанные условные</p>
+          <div class="bar"><i></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BASICS ================= -->
+    <section id="basics" class="searchable-section">
+      <div class="sec-head"><span class="lvl a0">A0</span>
+        <h2>Основа основ: устройство предложения</h2>
+      </div>
+      <p class="lead">В английском порядок слов — жёсткий. Запомните один шаблон SVO (Subject - Verb - Object), и вы
+        сразу построите грамотную фразу.</p>
+
+      <div class="svo">
+        <div class="s1"><b>КТО</b><span>Subject</span></div>
+        <div class="s2"><b>ДЕЛАЕТ</b><span>Verb</span></div>
+        <div class="s3"><b>ЧТО</b><span>Object</span></div>
+        <div class="s4"><b>ГДЕ / КОГДА</b><span>Adverbial</span></div>
+      </div>
+
+      <div class="ex">
+        <span class="en"><b>I</b> <b>eat</b> <b>pizza</b> <b>every day</b>.</span>
+        <span class="ru">Я ем пиццу каждый день. (Кто → делает → что → когда)</span>
+        <button class="copy-btn" title="Копировать">📋</button>
+      </div>
+
+      <div class="tip">
+        <span class="ic">💡</span>
+        <div><b>Правило №1:</b> В английском предложении <b>всегда есть глагол</b>. По-русски: «Я студент». По-английски
+          обязательно: «I <b>am</b> a student».</div>
+      </div>
+
+      <h3>Местоимения — первые 7 слов</h3>
+      <p class="lead">Местоимения заменяют существительные. Нажмите на любой пример, чтобы скопировать.</p>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Кто</th>
+              <th>Перевод</th>
+              <th>«Чей?»</th>
+              <th>Пример</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>I</b></td>
+              <td>я</td>
+              <td>my — мой</td>
+              <td>My name is Alex. <span class="ru-s">Меня зовут Алекс.</span></td>
+            </tr>
+            <tr>
+              <td><b>you</b></td>
+              <td>ты / вы</td>
+              <td>your — твой</td>
+              <td>Your book is here. <span class="ru-s">Твоя книга здесь.</span></td>
+            </tr>
+            <tr>
+              <td><b>he</b></td>
+              <td>он</td>
+              <td>his — его</td>
+              <td>His car is fast. <span class="ru-s">Его машина быстрая.</span></td>
+            </tr>
+            <tr>
+              <td><b>she</b></td>
+              <td>она</td>
+              <td>her — её</td>
+              <td>Her cat is sleeping. <span class="ru-s">Её кот спит.</span></td>
+            </tr>
+            <tr>
+              <td><b>it</b></td>
+              <td>оно (предмет)</td>
+              <td>its — его/её</td>
+              <td>It is raining. <span class="ru-s">Идёт дождь.</span></td>
+            </tr>
+            <tr>
+              <td><b>we</b></td>
+              <td>мы</td>
+              <td>our — наш</td>
+              <td>Our team won. <span class="ru-s">Наша команда выиграла.</span></td>
+            </tr>
+            <tr>
+              <td><b>they</b></td>
+              <td>они</td>
+              <td>their — их</td>
+              <td>Their dog is friendly. <span class="ru-s">Их собака дружелюбная.</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Множественное число</h3>
+      <div class="grid3">
+        <div class="card soft">
+          <span class="tag g">Правило</span>
+          <h4>+ s</h4>
+          <p>cat → cat<b style="color:var(--accent-green)">s</b> · book → book<b
+              style="color:var(--accent-green)">s</b><br>Просто добавьте <strong>-s</strong> в конце.</p>
+        </div>
+        <div class="card soft">
+          <span class="tag o">Шипящие</span>
+          <h4>+ es</h4>
+          <p>bus → bus<b style="color:var(--accent-amber)">es</b> · box → box<b
+              style="color:var(--accent-amber)">es</b><br>После s, x, ch, sh — добавляем <strong>-es</strong>.</p>
+        </div>
+        <div class="card soft">
+          <span class="tag r">Исключения</span>
+          <h4>Запомнить</h4>
+          <p>man → men · woman → women<br>child → children · foot → feet<br>mouse → mice</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TO BE ================= -->
+    <section id="tobe" class="searchable-section">
+      <div class="sec-head"><span class="lvl a1">A1</span>
+        <h2>Глагол to be — главный глагол</h2>
+      </div>
+      <p class="lead">To be значит «быть, являться, находиться». У него три формы в настоящем времени:</p>
+
+      <div class="grid3">
+        <div class="card">
+          <span class="tag b">am</span>
+          <h4>Только с I</h4>
+          <div class="ex">
+            <span class="en">I <b>am</b> happy.</span>
+            <span class="ru">Я счастлив.</span>
+            <button class="copy-btn">📋</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="tag b">is</span>
+          <h4>He / She / It</h4>
+          <div class="ex">
+            <span class="en">She <b>is</b> a doctor.</span>
+            <span class="ru">Она врач.</span>
+            <button class="copy-btn">📋</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="tag b">are</span>
+          <h4>You / We / They</h4>
+          <div class="ex">
+            <span class="en">They <b>are</b> ready.</span>
+            <span class="ru">Они готовы.</span>
+            <button class="copy-btn">📋</button>
+          </div>
+        </div>
+      </div>
+
+      <h3>Типы предложений с to be</h3>
+      <div class="ex plus">
+        <span class="en">✅ He <b>is</b> at home.</span>
+        <span class="ru">Утверждение: He + is</span>
+        <button class="copy-btn">📋</button>
+      </div>
+      <div class="ex minus">
+        <span class="en">❌ He <b>is not</b> (isn't) at home.</span>
+        <span class="ru">Отрицание: добавьте not после to be</span>
+        <button class="copy-btn">📋</button>
+      </div>
+      <div class="ex q">
+        <span class="en">❓ <b>Is</b> he at home?</span>
+        <span class="ru">Вопрос: to be выносится в начало</span>
+        <button class="copy-btn">📋</button>
+      </div>
+    </section>
+
+    <!-- ================= ARTICLES ================= -->
+    <section id="articles" class="searchable-section">
+      <div class="sec-head"><span class="lvl a1">A1</span>
+        <h2>Артикли: a, an, the</h2>
+      </div>
+      <p class="lead"><strong>a/an</strong> = «какой-то один из многих», <strong>the</strong> = «конкретный, тот самый».
+      </p>
+
+      <div class="grid3">
+        <div class="card">
+          <span class="tag g">a / an</span>
+          <h4>«Какой-то один»</h4>
+          <p>Впервые упоминаем предмет. <b>an</b> — перед гласным звуком: an apple, an hour.</p>
+          <div class="ex">
+            <span class="en">I see <b>a</b> cat.</span>
+            <span class="ru">Я вижу (какую-то) кошку.</span>
+            <button class="copy-btn">📋</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="tag b">the</span>
+          <h4>«Тот самый»</h4>
+          <p>Предмет уже знаком или единственен в мире: the sun, the moon, the web.</p>
+          <div class="ex">
+            <span class="en"><b>The</b> cat is sleeping.</span>
+            <span class="ru">(Та самая) кошка спит.</span>
+            <button class="copy-btn">📋</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="tag o">Без артикля</span>
+          <h4>«В целом»</h4>
+          <p>Множественное число вообще, имена, города, языки: I like dogs. I speak English.</p>
+          <div class="ex">
+            <span class="en">I love <b>music</b>.</span>
+            <span class="ru">Я люблю музыку (вообще).</span>
+            <button class="copy-btn">📋</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TENSES CORE ================= -->
+    <section id="tenses" class="searchable-section">
+      <div class="sec-head"><span class="lvl a1">A1–A2</span>
+        <h2>Базовые времена: Настоящее, Прошлое, Будущее</h2>
+      </div>
+
+      <h3>1. Present Simple — регулярные действия</h3>
+      <p class="lead">Привычки, факты, расписание. Маркеры: <i>every day, usually, often, always</i>.</p>
+
+      <div class="tl-cap">Действие повторяется регулярно:</div>
+      <div class="tl">
+        <div class="tl-line"></div>
+        <div class="tl-now"></div>
+        <div class="tl-dot" style="left:10%"></div>
+        <div class="tl-dot" style="left:30%"></div>
+        <div class="tl-dot" style="left:50%"></div>
+        <div class="tl-dot" style="left:70%"></div>
+        <div class="tl-dot" style="left:90%"></div>
+        <span class="tl-lab" style="left:10%">Прошлое</span>
+        <span class="tl-lab" style="left:50%">Сейчас</span>
+        <span class="tl-lab" style="left:90%">Будущее</span>
+      </div>
+
+      <div class="formula">
+        <span class="chip s">Кто</span><span class="plusmark">+</span>
+        <span class="chip v">Глагол (+s для he/she/it)</span>
+      </div>
+
+      <div class="ex plus">
+        <span class="en">I <b>work</b> every day. / She <b>works</b> every day.</span>
+        <span class="ru">Я работаю каждый день. / Она работает каждый день.</span>
+        <button class="copy-btn">📋</button>
+      </div>
+
+      <h3>2. Present Continuous — прямо сейчас</h3>
+      <p class="lead">Действие происходит в момент речи. Маркеры: <i>now, right now, at the moment</i>.</p>
+
+      <div class="formula">
+        <span class="chip s">Кто</span><span class="plusmark">+</span>
+        <span class="chip o">am / is / are</span><span class="plusmark">+</span>
+        <span class="chip v">Verb + ing</span>
+      </div>
+
+      <div class="ex plus">
+        <span class="en">I <b>am coding</b> right now.</span>
+        <span class="ru">Я пишу код прямо сейчас.</span>
+        <button class="copy-btn">📋</button>
+      </div>
+
+      <h3>3. Past Simple & Неправильные глаголы</h3>
+      <p class="lead">Завершённое действие в прошлом. Воспользуйтесь поиском по таблице глаголов ниже:</p>
+
+      <div class="table-container">
+        <div class="table-search-bar">
+          <input type="text" id="verbSearch" placeholder="🔍 Поиск глагола (например: go, see)...">
+        </div>
+        <table id="verbsTable">
+          <thead>
+            <tr>
+              <th>V1 (Infinitive)</th>
+              <th>V2 (Past Simple)</th>
+              <th>V3 (Past Participle)</th>
+              <th>Перевод</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>be</td>
+              <td><b>was / were</b></td>
+              <td>been</td>
+              <td>быть</td>
+            </tr>
+            <tr>
+              <td>go</td>
+              <td><b>went</b></td>
+              <td>gone</td>
+              <td>идти</td>
+            </tr>
+            <tr>
+              <td>have</td>
+              <td><b>had</b></td>
+              <td>had</td>
+              <td>иметь</td>
+            </tr>
+            <tr>
+              <td>do</td>
+              <td><b>did</b></td>
+              <td>done</td>
+              <td>делать</td>
+            </tr>
+            <tr>
+              <td>say</td>
+              <td><b>said</b></td>
+              <td>said</td>
+              <td>говорить</td>
+            </tr>
+            <tr>
+              <td>see</td>
+              <td><b>saw</b></td>
+              <td>seen</td>
+              <td>видеть</td>
+            </tr>
+            <tr>
+              <td>take</td>
+              <td><b>took</b></td>
+              <td>taken</td>
+              <td>брать</td>
+            </tr>
+            <tr>
+              <td>know</td>
+              <td><b>knew</b></td>
+              <td>known</td>
+              <td>знать</td>
+            </tr>
+            <tr>
+              <td>write</td>
+              <td><b>wrote</b></td>
+              <td>written</td>
+              <td>писать</td>
+            </tr>
+            <tr>
+              <td>make</td>
+              <td><b>made</b></td>
+              <td>made</td>
+              <td>создавать</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= ALL 12 TENSES ================= -->
+    <section id="all12" class="searchable-section">
+      <div class="sec-head"><span class="lvl b2">B1–B2</span>
+        <h2>Матрица 12 времён английского языка</h2>
+      </div>
+      <p class="lead">Все 12 времён — это пересечение 3 времён (Past, Present, Future) и 4 аспектов (Simple, Continuous,
+        Perfect, Perfect Continuous).</p>
+
+      <div class="tense-row-lab">Simple — Факт</div>
+      <div class="grid3">
+        <div class="tense-card">
+          <h4>Past Simple</h4>
+          <span class="f">V2 / -ed</span>
+          <p class="use">Факт в прошлом</p>
+          <div class="ex"><span class="en">I <b>worked</b>.</span><span class="ru">Я работал.</span></div>
+        </div>
+        <div class="tense-card">
+          <h4>Present Simple</h4>
+          <span class="f">V1 (+s)</span>
+          <p class="use">Привычка, факт</p>
+          <div class="ex"><span class="en">I <b>work</b>.</span><span class="ru">Я работаю.</span></div>
+        </div>
+        <div class="tense-card">
+          <h4>Future Simple</h4>
+          <span class="f">will + V1</span>
+          <p class="use">Факт в будущем</p>
+          <div class="ex"><span class="en">I <b>will work</b>.</span><span class="ru">Я буду работать.</span></div>
+        </div>
+      </div>
+
+      <div class="tense-row-lab">Continuous — Процесс</div>
+      <div class="grid3">
+        <div class="tense-card">
+          <h4>Past Continuous</h4>
+          <span class="f">was/were + Ving</span>
+          <p class="use">Процесс в моменте прошлого</p>
+          <div class="ex"><span class="en">I <b>was working</b> at 5.</span><span class="ru">Я работал в 5 часов.</span>
+          </div>
+        </div>
+        <div class="tense-card">
+          <h4>Present Continuous</h4>
+          <span class="f">am/is/are + Ving</span>
+          <p class="use">Процесс прямо сейчас</p>
+          <div class="ex"><span class="en">I <b>am working</b> now.</span><span class="ru">Я работаю сейчас.</span>
+          </div>
+        </div>
+        <div class="tense-card">
+          <h4>Future Continuous</h4>
+          <span class="f">will be + Ving</span>
+          <p class="use">Процесс в будущем моменте</p>
+          <div class="ex"><span class="en">I <b>will be working</b>.</span><span class="ru">Я буду в процессе
+              работы.</span></div>
+        </div>
+      </div>
+
+      <div class="tense-row-lab">Perfect — Результат</div>
+      <div class="grid3">
+        <div class="tense-card">
+          <h4>Past Perfect</h4>
+          <span class="f">had + V3</span>
+          <p class="use">Сделано ДО момента в прошлом</p>
+          <div class="ex"><span class="en">I <b>had finished</b> it.</span><span class="ru">Я уже закончил тогда.</span>
+          </div>
+        </div>
+        <div class="tense-card">
+          <h4>Present Perfect</h4>
+          <span class="f">have/has + V3</span>
+          <p class="use">Результат важен сейчас</p>
+          <div class="ex"><span class="en">I <b>have finished</b> it.</span><span class="ru">Я закончил
+              (результат).</span></div>
+        </div>
+        <div class="tense-card">
+          <h4>Future Perfect</h4>
+          <span class="f">will have + V3</span>
+          <p class="use">Завершится К моменту в будущем</p>
+          <div class="ex"><span class="en">I <b>will have finished</b>.</span><span class="ru">Я закончу к 5
+              часам.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MODALS ================= -->
+    <section id="modals" class="searchable-section">
+      <div class="sec-head"><span class="lvl b1">B1</span>
+        <h2>Модальные глаголы</h2>
+      </div>
+
+      <div class="grid4">
+        <div class="card soft">
+          <span class="tag g">can</span>
+          <h4>Могу / Умею</h4>
+          <div class="ex"><span class="en">I <b>can</b> swim.</span><span class="ru">Я умею плавать.</span></div>
+        </div>
+        <div class="card soft">
+          <span class="tag r">must</span>
+          <h4>Обязан</h4>
+          <div class="ex"><span class="en">You <b>must</b> stop.</span><span class="ru">Ты обязан остановиться.</span>
+          </div>
+        </div>
+        <div class="card soft">
+          <span class="tag o">should</span>
+          <h4>Следует (совет)</h4>
+          <div class="ex"><span class="en">You <b>should</b> rest.</span><span class="ru">Тебе стоит отдохнуть.</span>
+          </div>
+        </div>
+        <div class="card soft">
+          <span class="tag b">may</span>
+          <h4>Возможно / Можно</h4>
+          <div class="ex"><span class="en">It <b>may</b> rain.</span><span class="ru">Возможно пойдёт дождь.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COMPARISON ================= -->
+    <section id="compare" class="searchable-section">
+      <div class="sec-head"><span class="lvl a2">A2</span>
+        <h2>Степени сравнения прилогательных</h2>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <span class="tag g">Короткие слова</span>
+          <h4>+ er / + est</h4>
+          <p>big → <b>bigger</b> → <b>the biggest</b></p>
+          <div class="ex"><span class="en">My laptop is <b>faster</b> than yours.</span><span class="ru">Мой ноутбук
+              быстрее твоего.</span></div>
+        </div>
+
+        <div class="card">
+          <span class="tag b">Длинные слова</span>
+          <h4>more / the most</h4>
+          <p>beautiful → <b>more beautiful</b> → <b>the most beautiful</b></p>
+          <div class="ex"><span class="en">This design is <b>more beautiful</b>.</span><span class="ru">Этот дизайн
+              красивее.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PREPOSITIONS ================= -->
+    <section id="prep" class="searchable-section">
+      <div class="sec-head"><span class="lvl a2">A2</span>
+        <h2>Предлоги времени и места: IN / ON / AT</h2>
+      </div>
+
+      <div class="grid3">
+        <div class="card">
+          <span class="tag b">IN — Широкий охват</span>
+          <p><b>Годы/Месяцы:</b> in 2026, in May<br><b>Города/Страны:</b> in London</p>
+        </div>
+
+        <div class="card">
+          <span class="tag g">ON — Средний охват</span>
+          <p><b>Дни/Даты:</b> on Monday, on May 5th<br><b>Поверхность:</b> on the table</p>
+        </div>
+
+        <div class="card">
+          <span class="tag o">AT — Точка</span>
+          <p><b>Время на часах:</b> at 5 o'clock<br><b>Конкретное место:</b> at school, at home</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONDITIONALS ================= -->
+    <section id="cond" class="searchable-section">
+      <div class="sec-head"><span class="lvl b1">B1–B2</span>
+        <h2>Условные предложения (Conditionals)</h2>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <span class="tag g">Zero Conditional (100%)</span>
+          <p>Закон природы, факт</p>
+          <div class="formula"><span class="chip s">If + Present</span><span class="plusmark">,</span><span
+              class="chip v">Present</span></div>
+          <div class="ex"><span class="en">If you heat ice, it <b>melts</b>.</span><span class="ru">Если нагреть лёд, он
+              тает.</span></div>
+        </div>
+
+        <div class="card">
+          <span class="tag b">First Conditional (Реальное будущее)</span>
+          <p>Вполне возможно в будущем</p>
+          <div class="formula"><span class="chip s">If + Present</span><span class="plusmark">,</span><span
+              class="chip v">will + V1</span></div>
+          <div class="ex"><span class="en">If it rains, I <b>will stay</b> home.</span><span class="ru">Если пойдёт
+              дождь, я останусь дома.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PASSIVE ================= -->
+    <section id="passive" class="searchable-section">
+      <div class="sec-head"><span class="lvl b2">B2</span>
+        <h2>Пассивный залог (Passive Voice)</h2>
+      </div>
+      <p class="lead">Используется, когда важно действие над объектом, а не тот, кто его выполнил.</p>
+
+      <div class="formula">
+        <span class="chip s">Объект</span><span class="plusmark">+</span>
+        <span class="chip o">be (в нужном времени)</span><span class="plusmark">+</span>
+        <span class="chip v">V3</span>
+      </div>
+
+      <div class="ex plus">
+        <span class="en">The application <b>was updated</b> yesterday.</span>
+        <span class="ru">Приложение было обновлено вчера.</span>
+        <button class="copy-btn">📋</button>
+      </div>
+    </section>
+
+    <!-- ================= PRO ================= -->
+    <section id="pro" class="searchable-section">
+      <div class="sec-head"><span class="lvl c1">C1</span>
+        <h2>Pro-уровень: Продвинутая грамматика</h2>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <span class="tag v">Wish / Regrets</span>
+          <h4>Сожаление о настоящем</h4>
+          <div class="ex"><span class="en">I wish I <b>knew</b> the answer.</span><span class="ru">Жаль, что я не знаю
+              ответа.</span></div>
+        </div>
+
+        <div class="card">
+          <span class="tag v">Инверсия</span>
+          <h4>Эффектный акцент</h4>
+          <div class="ex"><span class="en">Never <b>have I seen</b> such a beautiful design.</span><span
+              class="ru">Никогда я не видел такого красивого дизайна.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= INTERACTIVE QUIZ ================= -->
+    <section id="quiz" class="searchable-section">
+      <div class="sec-head">
+        <h2>🧠 Интерактивный мини-тренажёр</h2>
+      </div>
+      <p class="lead">Проверьте свои знания прямо сейчас! Выберите правильный вариант ответа:</p>
+
+      <div class="quiz-widget">
+        <div class="quiz-question" id="quizQuestion">1. Выберите правильный вариант: "She _____ to the gym every
+          Tuesday."</div>
+        <div class="quiz-options" id="quizOptions">
+          <button class="quiz-btn" onclick="checkAnswer(this, false)">A) go</button>
+          <button class="quiz-btn" onclick="checkAnswer(this, true)">B) goes</button>
+          <button class="quiz-btn" onclick="checkAnswer(this, false)">C) is go</button>
+          <button class="quiz-btn" onclick="checkAnswer(this, false)">D) wented</button>
+        </div>
+        <div class="quiz-feedback" id="quizFeedback"></div>
+      </div>
+    </section>
+
+    <!-- ================= PLAN ================= -->
+    <section id="plan" class="searchable-section">
+      <div class="sec-head">
+        <h2>📆 Стратегия эффективного обучения</h2>
+      </div>
+
+      <div class="grid4">
+        <div class="card soft">
+          <span class="tag b">Шаг 1</span>
+          <h4>1 тема = 1 неделя</h4>
+          <p>Изучайте материал размеренно, не спешите прочесть всё разом.</p>
+        </div>
+        <div class="card soft">
+          <span class="tag g">Шаг 2</span>
+          <h4>Свои примеры</h4>
+          <p>Составляйте 10 предложений о своей работе и жизни на каждую тему.</p>
+        </div>
+        <div class="card soft">
+          <span class="tag o">Шаг 3</span>
+          <h4>15 минут в день</h4>
+          <p>Регулярные занятия формируют устойчивые нейронные связи.</p>
+        </div>
+        <div class="card soft">
+          <span class="tag v">Шаг 4</span>
+          <h4>Повторение</h4>
+          <p>Возвращайтесь к интерактивным схемам для закрепления материала.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Английский: от нуля до Pro · Создано в Impeccable дизайне 🌱
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div class="toast" id="toast">Скопировано в буфер обмена!</div>
+
+  <!-- Back to top button -->
+  <button class="back-to-top" id="backToTop" aria-label="Наверх">↑</button>
+
+  <!-- Javascript Logic -->
+  <script>
+    // --- 1. Scroll Progress Bar ---
+    window.addEventListener('scroll', () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById('progressBar').style.width = scrolled + '%';
+
+      // Back to top button visibility
+      const backToTopBtn = document.getElementById('backToTop');
+      if (winScroll > 300) {
+        backToTopBtn.classList.add('visible');
+      } else {
+        backToTopBtn.classList.remove('visible');
+      }
+    });
+
+    document.getElementById('backToTop').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // --- 2. Theme Switcher (Light / Dark Mode) ---
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeText = document.getElementById('themeText');
+
+    const savedTheme = localStorage.getItem('english_guide_theme') ||
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('english_guide_theme', theme);
+      if (theme === 'dark') {
+        themeIcon.textContent = '☀️';
+        themeText.textContent = 'Светлая';
+      } else {
+        themeIcon.textContent = '🌙';
+        themeText.textContent = 'Тёмная';
+      }
+    }
+    setTheme(savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+    });
+
+    // --- 3. Topic Progress Checklist ---
+    const checkboxes = document.querySelectorAll('.topic-checkbox');
+    const progressPill = document.getElementById('progressPill');
+
+    function updateProgress() {
+      const savedProgress = JSON.parse(localStorage.getItem('english_guide_progress') || '[]');
+      let count = 0;
+      checkboxes.forEach(cb => {
+        const topicIdx = cb.getAttribute('data-topic');
+        if (savedProgress.includes(topicIdx)) {
+          cb.checked = true;
+          count++;
+        }
+      });
+      progressPill.textContent = `${count} / ${checkboxes.length}`;
+    }
+
+    checkboxes.forEach(cb => {
+      cb.addEventListener('change', () => {
+        let savedProgress = JSON.parse(localStorage.getItem('english_guide_progress') || '[]');
+        const topicIdx = cb.getAttribute('data-topic');
+        if (cb.checked) {
+          if (!savedProgress.includes(topicIdx)) savedProgress.push(topicIdx);
+        } else {
+          savedProgress = savedProgress.filter(id => id !== topicIdx);
+        }
+        localStorage.setItem('english_guide_progress', JSON.stringify(savedProgress));
+        updateProgress();
+      });
+    });
+    updateProgress();
+
+    // --- 4. Search Filter ---
+    const searchInput = document.getElementById('searchInput');
+    const searchableSections = document.querySelectorAll('.searchable-section');
+
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.toLowerCase().trim();
+      searchableSections.forEach(section => {
+        if (!query || section.textContent.toLowerCase().includes(query)) {
+          section.style.display = 'block';
+        } else {
+          section.style.display = 'none';
+        }
+      });
+    });
+
+    // --- 5. Verb Table Real-time Search ---
+    const verbSearch = document.getElementById('verbSearch');
+    if (verbSearch) {
+      verbSearch.addEventListener('input', (e) => {
+        const term = e.target.value.toLowerCase();
+        const rows = document.querySelectorAll('#verbsTable tbody tr');
+        rows.forEach(row => {
+          const text = row.textContent.toLowerCase();
+          row.style.display = text.includes(term) ? '' : 'none';
+        });
+      });
+    }
+
+    // --- 6. Copy to Clipboard Toast ---
+    const toast = document.getElementById('toast');
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const exBox = e.target.closest('.ex');
+        const textToCopy = exBox.querySelector('.en').innerText;
+        navigator.clipboard.writeText(textToCopy).then(() => {
+          showToast('Скопировано: "' + textToCopy + '"');
+        });
+      });
+    });
+
+    // --- 7. Quiz Interaction ---
+    function checkAnswer(btn, isCorrect) {
+      const feedback = document.getElementById('quizFeedback');
+      const buttons = document.querySelectorAll('.quiz-btn');
+      buttons.forEach(b => b.disabled = true);
+
+      if (isCorrect) {
+        btn.classList.add('correct');
+        feedback.textContent = '🎉 Правильно! "She" — 3-е лицо, поэтому к глаголу добавляем -s (goes).';
+        feedback.style.color = 'var(--accent-green)';
+      } else {
+        btn.classList.add('wrong');
+        feedback.textContent = '❌ Увы, неверно. Правильный вариант B) goes (Present Simple для 3-го лица).';
+        feedback.style.color = 'var(--accent-rose)';
+      }
+      feedback.style.display = 'block';
+    }
+
+    // --- 8. Intersection Observer for Sticky Nav ---
+    const navLinks = [...document.querySelectorAll('nav a')];
+    const sections = navLinks.map(a => document.querySelector(a.getAttribute('href')));
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const idx = sections.indexOf(entry.target);
+          if (idx > -1) {
+            navLinks.forEach(l => l.classList.remove('on'));
+            navLinks[idx].classList.add('on');
+          }
+        }
+      });
+    }, { rootMargin: '-40% 0px -50% 0px' });
+
+    sections.forEach(sec => sec && observer.observe(sec));
+  </script>
+</body>
+
+</html>
